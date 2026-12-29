@@ -26,7 +26,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 
 /* first screen */
 .hero{padding-block:20px clamp(28px,4vw,48px);min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
-nav{display:flex;flex-wrap:wrap;gap:2px 26px;align-items:center}
+nav{display:flex;flex-wrap:wrap;gap:2px 26px;align-items:center;position:relative;z-index:3}
 nav a{color:inherit;text-decoration:none;font-size:16px;font-weight:500;min-height:44px;display:inline-flex;align-items:center}
 nav a:hover{text-decoration:underline}nav a:first-child{margin-right:auto;gap:12px;font-weight:700}
 nav img{width:44px;height:44px;border-radius:50%;background:light-dark(#cfd6ea,#33406a);object-fit:cover;object-position:50% 10%}
@@ -36,7 +36,7 @@ nav img{width:44px;height:44px;border-radius:50%;background:light-dark(#cfd6ea,#
 .say{margin-top:14px;max-width:42ch;color:var(--soft)}
 .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .view{position:relative;aspect-ratio:1200/900;margin-right:calc(-.55*var(--g))}
-.view img{position:absolute;width:100%;height:auto;inset:-6% 0 auto}
+.view img{pointer-events:none;position:absolute;width:100%;height:auto;inset:-6% 0 auto}
 .tag{position:absolute;transform:translate(-50%,-50%);font-size:14px;font-weight:600;line-height:1.2;white-space:nowrap;padding:5px 9px;border-radius:4px;background:#14181fe0;color:#fff;transition:top .15s}
 .tag.hit{background:var(--clash)}.tag.ok{background:var(--ok)}
 .desk{background:var(--panel);border-radius:10px;padding:18px clamp(18px,2.4vw,30px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.5fr) 196px;gap:12px 36px;align-items:center;box-shadow:0 18px 40px -26px #14181f80}
@@ -99,6 +99,7 @@ figcaption{font-size:15px;line-height:1.4;color:var(--soft);padding-top:10px}
 .meet>div{padding-bottom:clamp(48px,7vw,96px)}.meet .say{font-size:18px;color:#dbe3ff}
 .meet dl{display:grid;gap:6px 24px;grid-template-columns:auto minmax(0,1fr);margin-top:30px;font-size:18px}
 .meet dt{color:#cdd7ff}.meet dd{overflow-wrap:anywhere;font-weight:600}.meet img{width:100%}
+.end .up{border-color:#fff;color:#fff;margin-top:34px;gap:10px}.end .up:hover{background:#fff;color:var(--cobalt)}.up svg{width:18px;height:18px}
 
 /* quiet scroll motion: content is always visible, it only settles into place */
 @media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
@@ -124,7 +125,7 @@ figcaption{font-size:15px;line-height:1.4;color:var(--soft);padding-top:10px}
 </head>
 <body>
 
-<header class="band hero">
+<header class="band hero" id="top">
 <nav aria-label="Main"><a href="#start"><img src="img/abdullah.png" alt="" width="44" height="44">Abdullah Lotfy</a><a href="#work">Work</a><a href="#addins">Add-ins</a><a href="#review">Review method</a><a href="#contact">Contact</a></nav>
 <div class="stage" id="start">
 <div>
@@ -195,6 +196,7 @@ figcaption{font-size:15px;line-height:1.4;color:var(--soft);padding-top:10px}
 <h2>Let us talk about your next model</h2>
 <p class="say">Please write to me about BIM management, client-side review, MEP coordination or a Revit add-in for your team.</p>
 <dl><dt>Email</dt><dd><a href="mailto:abdullah.mech93@gmail.com">abdullah.mech93@gmail.com</a></dd><dt>Phone</dt><dd><a href="tel:+966563259046">+966 56 325 9046</a></dd><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/abdullahalqublawi/">linkedin.com/in/abdullahalqublawi</a></dd><dt>GitHub</dt><dd><a href="https://github.com/Al-Qublawi">github.com/Al-Qublawi</a></dd></dl>
+<a class="btn up" href="#top"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 16V3M3 8.5 9 2.5l6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>Back to top</a>
 </div><img src="img/abdullah.png" width="321" height="315" alt="Portrait of Abdullah Lotfy"></div>
 </footer>
 
